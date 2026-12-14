@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block bodyclass %}landing{% endblock %}
+{% block body %}
+{% include '_topbar.html' %}
+<main class="narrow card pad">
+  <h2>Create leader account</h2>
+  {% include '_flash.html' %}
+  <form method="post" class="stack">
+    <label>Your full name <input name="full_name" required></label>
+    <label>Group / capstone title <input name="group_name" required></label>
+    <label>Username <input name="username" required></label>
+    <label>Password (6+ characters) <input name="password" type="password" required minlength="6"></label>
+    <button class="btn">Create account</button>
+  </form>
+  <p class="muted"><a href="{{ url_for('login') }}">Back to log in</a></p>
+</main>
+{% endblock %}

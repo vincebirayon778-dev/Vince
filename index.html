@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block bodyclass %}landing{% endblock %}
+{% block body %}
+{% include '_topbar.html' %}
+<main class="hero">
+  <div class="hero-text">
+    {% include '_logo.html' %}
+    <h1>#KasamaKoAngCapstone</h1>
+    <p>Sasamahan ka namin sa iyong mga pangarap. One place for your team's assigned parts, daily attendance, and who is carrying the load.</p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ url_for('login') }}">Log in</a>
+      <a class="btn ghost" href="{{ url_for('register_leader') }}">Create leader account</a>
+    </div>
+  </div>
+  <div class="hero-img"></div>
+</main>
+<footer class="footer">© CAPSTONE PRESENTATION TRACKER</footer>
+{% endblock %}

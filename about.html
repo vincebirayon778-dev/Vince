@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block bodyclass %}landing{% endblock %}
+{% block body %}
+{% include '_topbar.html' %}
+<main class="narrow card pad">
+  <h2>About this system</h2>
+  <p>The group leader creates the members' accounts and assigns each member a part of the capstone presentation. Members log in to time in and out and update their own progress. The leader's dashboard shows who is present and who has done the most work.</p>
+  <a class="btn" href="{{ url_for('index') }}">Back home</a>
+</main>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card pad">
+  <h3>Assign a part</h3>
+  {% if members %}
+  <form method="post" class="grid4">
+    <label>Part of the presentation <input name="title" required placeholder="e.g. System demo"></label>
+    <label>Assign to
+      <select name="member_id">{% for m in members %}<option value="{{ m.id }}">{{ m.full_name }}</option>{% endfor %}</select></label>
+    <span></span><button class="btn">Assign</button>
+  </form>
+  {% else %}<p class="muted">Add members first, then assign parts.</p>{% endif %}
+</div>
+<div class="card pad">
+  <h3>All assigned parts</h3>
+  {% if tasks %}
+  <div class="scroll"><table>
+    <tr><th>Part</th><th>Member</th><th>Status</th><th>Done on</th><th></th></tr>
+    {% for t in tasks %}
+    <tr>
+      <td>{{ t.title }}</td><td>{{ t.full_name }}</td>
+      <td><form method="post" action="{{ url_for('task_status', tid=t.id) }}">
+        <select name="status" class="auto s-{{ t.status|replace(' ','') }}">
+          {% for s in ['Pending','In Progress','Done'] %}<option {{ 'selected' if t.status==s }}>{{ s }}</option>{% endfor %}
+        </select></form></td>
+      <td>{{ t.completed_at.strftime('%b %d, %I:%M %p') if t.completed_at else '-' }}</td>
+      <td><form method="post" action="{{ url_for('task_delete', tid=t.id) }}" data-confirm="Delete this part?"><button class="btn small danger">Delete</button></form></td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="muted">Nothing assigned yet.</p>{% endif %}
+</div>
+{% endblock %}

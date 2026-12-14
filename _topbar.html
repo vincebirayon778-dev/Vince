@@ -1,0 +1,15 @@
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">
+    {% include '_logo.html' %}
+    <span>CAPSTONE PRESENTATION TRACKER<small>ASSIGN PARTS. TRACK ATTENDANCE. PRESENT TOGETHER.</small></span>
+  </a>
+  <nav>
+    {% if session.uid %}
+      <a href="{{ url_for('dashboard') }}">DASHBOARD</a>
+      <a href="{{ url_for('logout') }}">LOG OUT</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">LOG IN</a>
+      <a href="{{ url_for('about') }}">ABOUT US</a>
+    {% endif %}
+  </nav>
+</header>

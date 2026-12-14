@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card pad">
+  <h3>Add member</h3>
+  <form method="post" class="grid4">
+    <label>Full name <input name="full_name" required></label>
+    <label>Assigned part / task <input name="task" placeholder="e.g. Introduction slides"></label>
+    <label>Username <input name="username" required></label>
+    <label>Password <input name="password" required minlength="4"></label>
+    <button class="btn">Add member</button>
+  </form>
+  <p class="muted">Give the member the username and password you set here. Passwords are stored hashed, so you can't view them later, only reset them.</p>
+</div>
+<div class="card pad">
+  <h3>Members ({{ members|length }})</h3>
+  {% if members %}
+  <div class="scroll"><table>
+    <tr><th>Name</th><th>Username</th><th>Assigned parts</th><th>Reset password</th><th></th></tr>
+    {% for m in members %}
+    <tr>
+      <td>{{ m.full_name }}</td><td>{{ m.username }}</td><td>{{ m.tasks or '-' }}</td>
+      <td><form method="post" action="{{ url_for('reset_password', mid=m.id) }}" class="inline">
+        <input name="password" placeholder="New password" required minlength="4"><button class="btn small">Save</button></form></td>
+      <td><form method="post" action="{{ url_for('delete_member', mid=m.id) }}" data-confirm="Remove {{ m.full_name }}? Their tasks and attendance are deleted too.">
+        <button class="btn small danger">Remove</button></form></td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="muted">No members yet. Add your first member above.</p>{% endif %}
+</div>
+{% endblock %}

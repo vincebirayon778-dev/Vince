@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="stats three">
+  <div class="card stat"><span class="ico green">&#10003;</span><b>{{ present }}</b><span>Present</span></div>
+  <div class="card stat"><span class="ico red">&#10007;</span><b>{{ absent }}</b><span>Absent</span></div>
+  <div class="card stat"><span class="ico blue">&#128197;</span><b>{{ day.strftime('%b %d') }}</b><span>{{ day.year }}</span></div>
+</div>
+<div class="card pad">
+  <form method="get" class="inline"><h3 style="margin:0">Attendance on</h3>
+    <input type="date" name="date" value="{{ day.isoformat() }}" class="auto-submit"></form>
+  {% if rows %}
+  <div class="scroll"><table>
+    <tr><th>Member</th><th>Status</th><th>Time in</th><th>Time out</th><th>Hours</th></tr>
+    {% for r in rows %}
+    <tr><td>{{ r.full_name }}</td>
+      <td><span class="pill {{ r.status|lower }}">{{ r.status }}</span></td>
+      <td>{{ r.time_in|clock }}</td><td>{{ r.time_out|clock }}</td><td>{{ r.duration }}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="muted">No members yet.</p>{% endif %}
+</div>
+{% endblock %}

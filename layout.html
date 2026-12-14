@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block body %}
+{% include '_topbar.html' %}
+<div class="shell">
+  <aside class="side">
+    <p class="who">{{ session.name }}<small>{{ 'Group leader' if session.role == 'leader' else 'Member' }}</small></p>
+    {% if session.role == 'leader' %}
+      <a href="{{ url_for('leader_dashboard') }}" class="{{ 'on' if active=='dashboard' }}">Dashboard</a>
+      <a href="{{ url_for('leader_attendance') }}" class="{{ 'on' if active=='attendance' }}">Attendance</a>
+      <a href="{{ url_for('leader_members') }}" class="{{ 'on' if active=='members' }}">Members</a>
+      <a href="{{ url_for('leader_tasks') }}" class="{{ 'on' if active=='tasks' }}">Assigned parts</a>
+    {% else %}
+      <a href="{{ url_for('member_dashboard') }}" class="on">My dashboard</a>
+    {% endif %}
+    <a href="{{ url_for('logout') }}">Log out</a>
+  </aside>
+  <section class="content">
+    {% include '_flash.html' %}
+    {% block content %}{% endblock %}
+  </section>
+</div>
+{% endblock %}

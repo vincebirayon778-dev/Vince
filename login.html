@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block bodyclass %}landing{% endblock %}
+{% block body %}
+{% include '_topbar.html' %}
+<main class="narrow card pad">
+  <h2>Log in</h2>
+  {% include '_flash.html' %}
+  <form method="post" class="stack">
+    <label>Username <input name="username" required autofocus></label>
+    <label>Password <input name="password" type="password" required></label>
+    <button class="btn">Log in</button>
+  </form>
+  <p class="muted">Members: use the username and password your leader gave you.<br>
+  New group? <a href="{{ url_for('register_leader') }}">Create a leader account</a>.</p>
+</main>
+{% endblock %}

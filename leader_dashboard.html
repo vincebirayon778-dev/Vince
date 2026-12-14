@@ -1,0 +1,18 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="stats">
+  <div class="card stat"><span class="ico blue">&#128101;</span><b id="s-members">0</b><span>Members</span></div>
+  <div class="card stat"><span class="ico cyan">&#10003;</span><b id="s-present">0</b><span>Present today</span></div>
+  <div class="card stat"><span class="ico red">&#9776;</span><b id="s-tasks">0</b><span>Assigned parts</span></div>
+  <div class="card stat"><span class="ico green">&#9733;</span><b id="s-done">0</b><span>Parts done</span></div>
+</div>
+<div class="charts">
+  <div class="card"><h3>Parts completed per member</h3><div class="chartbox"><canvas id="chartTasks"></canvas></div></div>
+  <div class="card"><h3>Hours rendered per member</h3><div class="chartbox"><canvas id="chartHours"></canvas></div></div>
+</div>
+<p class="muted">The taller the bar, the more that member has worked. Hours count only days with both a time in and a time out.</p>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
